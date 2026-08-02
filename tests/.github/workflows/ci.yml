@@ -1,4 +1,4 @@
-name: Production Quality Gate
+name: Payment Quality Gate
 
 
 on:
@@ -18,7 +18,7 @@ on:
 
 jobs:
 
-  quality-gate:
+  test:
 
 
     runs-on: ubuntu-latest
@@ -37,13 +37,15 @@ jobs:
     steps:
 
 
-    - uses: actions/checkout@v3
+    - name: Checkout repository
+
+      uses: actions/checkout@v4
 
 
 
     - name: Setup Python
 
-      uses: actions/setup-python@v4
+      uses: actions/setup-python@v5
 
       with:
 
@@ -55,44 +57,12 @@ jobs:
 
       run:
 
-        |
         pip install -r requirements.txt
 
 
 
-    - name: Unit Tests
-
-      env:
-
-        PAYMENT_GATEWAY_API_KEY:
-
-          ${{ secrets.PAYMENT_GATEWAY_API_KEY }}
+    - name: Run tests and coverage
 
       run:
 
-        pytest tests/test_unit.py
-
-
-
-    - name: Integration Tests
-
-      env:
-
-        PAYMENT_GATEWAY_API_KEY:
-
-          ${{ secrets.PAYMENT_GATEWAY_API_KEY }}
-
-      run:
-
-        pytest tests/test_integration.py
-
-
-
-    - name: Coverage Check
-
-      run:
-
-        pytest \
-        --cov=payment_router \
-        --cov-fail-under=90 \
-        tests/
+        pytest --cov=payment_router --cov-fail-under=90
