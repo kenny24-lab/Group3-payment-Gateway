@@ -239,3 +239,14 @@ def test_failed_transaction_record(router):
         "NONE"
 
     )
+
+
+ def test_empty_transaction_id(router):
+    router.api_key = "SECRET"
+
+    with pytest.raises(ValueError):
+        router.execute_transaction(
+            "",
+            100,
+            "+250788888888"
+        )
