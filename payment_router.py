@@ -48,6 +48,14 @@ class PaymentRouter:
                 "Unauthorized: Production API Key missing or set to insecure default."
             )
 
+        # Transaction ID validation
+
+       if not tx_id or not tx_id.strip():
+
+      raise ValueError(
+        "Transaction ID cannot be empty"
+    )
+        
         # Validation Rule
         if amount <= 0:
             raise ValueError("Invalid transaction amount")
